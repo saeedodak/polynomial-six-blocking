@@ -1,0 +1,168 @@
+Polynomial width for 6-blocking partitions of planar graphs
+Local Lax verification of the GitHub source archive
+
+The files were extracted into a fresh local Git repository and committed for testing.
+No network submission, public registration or external repository is part of this check.
+
+Source ZIP    244924414f636f98fd0b23dc4ff85d922d8e296958f76ab18037048ef5695cc7
+Paper source  33801eab8e45a2ab19f325edc7dd6f1000ca77bb21c0d9338c16292037909781
+Lax PDF       76ab9a74d108690d94d7515bea0f874569382803d1c144c3428f738c0f9886f3
+
+Environment
+  Lax CLI 0.1.51
+  leanprover/lean4:v4.33.0
+  mathlib db584cd6d46c92f209a44c0f1c829460d327499d
+
+Command output from lax build --replay .
+Building lax-790473
+
+  ✓ Checked the layout
+  ✓ Resolved dependencies     mathlib
+  ✓ Compiled the paper        6 pages · 23 marks
+  ✓ Compiled concepts         15s
+  ✓ Compiled proofs           35s
+  ✓ Replayed the kernel proofs 38s
+  ✓ Inspected the statements  14 concepts · 12 proofs   3s
+
+  Built lax-790473 in 1m34s
+
+  ! 12 warnings
+    statements · unused-lemma
+      helper lemma Lax790473Proofs.Arrive.brecOn is not used, directly or transitively, by any proof theorem in this submission; keep it only if this is intentional
+    statements · unused-lemma
+      helper lemma Lax790473Proofs.Below.brecOn is not used, directly or transitively, by any proof theorem in this submission; keep it only if this is intentional
+    statements · unused-lemma
+      helper lemma Lax790473Proofs.Breadth.Anc.brecOn is not used, directly or transitively, by any proof theorem in this submission; keep it only if this is intentional
+    statements · unused-lemma
+      helper lemma Lax790473Proofs.Breadth.mk.inj is not used, directly or transitively, by any proof theorem in this submission; keep it only if this is intentional
+    statements · unused-lemma
+      helper lemma Lax790473Proofs.Breadth.mk.injEq is not used, directly or transitively, by any proof theorem in this submission; keep it only if this is intentional
+    statements · unused-lemma
+      helper lemma Lax790473Proofs.Breadth.mk.sizeOf_spec is not used, directly or transitively, by any proof theorem in this submission; keep it only if this is intentional
+    statements · unused-lemma
+      helper lemma Lax790473Proofs.Gauge.mk.inj is not used, directly or transitively, by any proof theorem in this submission; keep it only if this is intentional
+    statements · unused-lemma
+      helper lemma Lax790473Proofs.Gauge.mk.injEq is not used, directly or transitively, by any proof theorem in this submission; keep it only if this is intentional
+    statements · unused-lemma
+      helper lemma Lax790473Proofs.Gauge.mk.sizeOf_spec is not used, directly or transitively, by any proof theorem in this submission; keep it only if this is intentional
+    statements · unused-lemma
+      helper lemma Lax790473Proofs.Mesh.Corner.mk.inj is not used, directly or transitively, by any proof theorem in this submission; keep it only if this is intentional
+    statements · unused-lemma
+      helper lemma Lax790473Proofs.Mesh.Corner.mk.injEq is not used, directly or transitively, by any proof theorem in this submission; keep it only if this is intentional
+    statements · unused-lemma
+      helper lemma Lax790473Proofs.Mesh.Corner.mk.sizeOf_spec is not used, directly or transitively, by any proof theorem in this submission; keep it only if this is intentional
+
+The unused-lemma diagnostics above refer to automatically generated Lean declarations.
+
+Command output from python3 verification/check.py
+12 statements, all proved without assumptions.
+23 annotated passages on 6 pages. All 12 proofs linked.
+'Lax790473Proofs.PolynomialSix.combinedChecked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lax790473Proofs.PolynomialSix.treewidthChecked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lax790473Proofs.PolynomialSix.mainChecked' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked 12 proof declarations for extra axioms.
+Verified the proof dependencies of Lax790473Proofs.PolynomialSix.combinedChecked.
+Verified the proof dependencies of Lax790473Proofs.PolynomialSix.treewidthChecked.
+
+Statement and proof pairs recorded by Lax
+
+Lax790473.Transversal.balanced
+    Lax790473Proofs.balanced
+    proofs/Lax790473Proofs/Balance.lean
+    Additional assumptions: none
+
+Lax790473.Separators.detached
+    Lax790473Proofs.detached
+    proofs/Lax790473Proofs/Tree.lean
+    Additional assumptions: none
+
+Lax790473.Planar.layeredThree
+    Lax790473Proofs.layeredThree
+    proofs/Lax790473Proofs/Spherical.lean
+    Additional assumptions: none
+
+Lax790473.LowerBound.lower
+    Lax790473Proofs.lower
+    proofs/Lax790473Proofs/Embed.lean
+    Additional assumptions: none
+
+Lax790473.Lower.obstruction
+    Lax790473Proofs.obstruction
+    proofs/Lax790473Proofs/Binary.lean
+    Additional assumptions: none
+
+Lax790473.Closure.closureBounds
+    Lax790473Proofs.PolynomialSix.closureBounds
+    proofs/Lax790473Proofs/Lemmas.lean
+    Additional assumptions: none
+
+Lax790473.Result.main
+    Lax790473Proofs.PolynomialSix.combinedChecked
+    proofs/Lax790473Proofs/Polynomial.lean
+    Additional assumptions: none
+
+Lax790473.Boundary.extendMarks
+    Lax790473Proofs.PolynomialSix.extendMarks
+    proofs/Lax790473Proofs/Lemmas.lean
+    Additional assumptions: none
+
+Lax790473.BandLemma.inBand
+    Lax790473Proofs.PolynomialSix.inBand
+    proofs/Lax790473Proofs/Lemmas.lean
+    Additional assumptions: none
+
+Lax790473.Result.polynomial
+    Lax790473Proofs.PolynomialSix.mainChecked
+    proofs/Lax790473Proofs/Polynomial.lean
+    Additional assumptions: none
+
+Lax790473.Treewidth.treewidthSix
+    Lax790473Proofs.PolynomialSix.treewidthChecked
+    proofs/Lax790473Proofs/Polynomial.lean
+    Additional assumptions: none
+
+Lax790473.Pairs.twoBlocking
+    Lax790473Proofs.PolynomialSix.twoBlocking
+    proofs/Lax790473Proofs/Lemmas.lean
+    Additional assumptions: none
+
+PDF passages recorded by Lax
+
+    2  Lax790473.Graphs
+    2  Lax790473.Result
+    2  Lax790473.Treewidth
+    2  Lax790473.LowerBound
+    2  Lax790473Proofs.lower
+    2  Lax790473Proofs.obstruction
+    3  Lax790473.Closure
+    3  Lax790473Proofs.PolynomialSix.closureBounds
+    3  Lax790473.Separators
+    3  Lax790473.Boundary
+    3  Lax790473Proofs.PolynomialSix.extendMarks
+    3  Lax790473.Transversal
+    3  Lax790473Proofs.balanced
+    4  Lax790473.Pairs
+    4  Lax790473Proofs.PolynomialSix.twoBlocking
+    4  Lax790473Proofs.detached
+    4  Lax790473.BandLemma
+    4–5  Lax790473Proofs.PolynomialSix.inBand
+    5  Lax790473Proofs.PolynomialSix.treewidthChecked
+    5  Lax790473Proofs.layeredThree
+    5–6  Lax790473Proofs.PolynomialSix.treewidthChecked
+    6  Lax790473Proofs.PolynomialSix.combinedChecked
+    6  Lax790473Proofs.PolynomialSix.mainChecked
+
+Scope of the review
+
+Lean checks mathematical statements and proof terms. The paper-to-proof comparison
+was performed separately. The nine polynomial modules retain the checked standalone
+proof terms after accounting for imports, namespace changes and documentation.
+The main proof uses a boundary of at most 15t, two successive closures, a
+degree bound MΔ after contraction, and the 1350tD² two-blocking estimate.
+The constants R = 320b, a = 156b and t = 960kb lead to the stated width after
+the constant comparison in compareWidth.
+
+Planarity is expressed via a subgraph embedding into a finite sphere triangulation.
+The introduction uses published results about Euler genus and strong products.
+Those external theorems and their applications are outside the Lean proof.
+The arithmetic check of 1139 does not establish a product structure theorem.

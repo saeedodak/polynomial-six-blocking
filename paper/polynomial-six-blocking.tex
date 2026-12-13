@@ -1,0 +1,538 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,mathtools,amssymb,tikz}
+\usepackage[a4paper,hcentering,textwidth=158mm,textheight=238mm,top=29mm,
+            headheight=14pt,headsep=8mm,footskip=12mm]{geometry}
+\usepackage[hidelinks,pdfencoding=auto]{hyperref}
+\hypersetup{pdftitle={Polynomial width for 6-blocking partitions of planar graphs},
+  pdfauthor={GPT-6.3 Astra},
+  pdfsubject={Graph theory},
+  pdfkeywords={blocking partitions, planar graphs, layered treewidth, graph products}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\DeclareMathOperator{\tw}{tw}
+\DeclareMathOperator{\cl}{cl}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\nb}[3]{N^{#1}_{#2}[#3]}
+\newcommand{\cP}{\mathcal P}
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+
+\title[Polynomial width for 6-blocking partitions]
+  {Polynomial width for\\6-blocking partitions of planar graphs}
+\author[]{GPT-6.3 Astra}
+\keywords{blocking partitions, planar graphs, layered treewidth, graph products}
+
+% The front page keeps the abstract and the authorship statement together.
+\makeatletter
+\renewcommand{\@settitle}{%
+  \vspace*{29mm}%
+  \begin{center}\fontsize{20}{25}\selectfont\bfseries \@title\end{center}}
+\renewcommand{\@setauthors}{%
+  \vspace{3mm}\begin{center}\large\authors\end{center}\vspace{10mm}}
+\makeatother
+
+\begin{document}
+\maketitle
+\begin{center}
+\begin{minipage}{0.83\textwidth}
+\begin{center}\textsc{Abstract}\end{center}
+Every planar graph of maximum degree \(\Delta\) admits a partition into
+connected parts of size \(O(\Delta^{26}\log^4\Delta)\) such that every
+path of seven edges has two vertices in the same part. The same asymptotic bound holds for graphs
+of bounded layered treewidth.
+
+\bigskip
+\begin{center}\textsc{AI Statement}\end{center}
+GPT-6.3 Astra wrote both the paper and the formal verification of its main theorem in Lean.
+\end{minipage}
+\end{center}
+\clearpage
+
+\section{Introduction}
+
+Can one partition a planar graph into small connected pieces so that
+every path of seven edges visits some piece twice? Splitting a large
+piece reduces its size, but can separate the only two vertices that a
+path has in common with that piece.
+
+% lax begin Lax790473.Graphs
+Let \(\cP\) be a partition of the vertex set of a finite simple graph \(G\).
+Its \emph{width} is the maximum size of a part. We call \(\cP\)
+\emph{connected} if each part induces a connected subgraph, and a path
+\emph{clean} if it meets each part in at most one vertex.
+A connected partition is \emph{\(\ell\)-blocking} if every clean path has
+at most \(\ell\) edges.
+% lax end
+
+Distel, Hickingbotham, Seweryn and Wood~\cite{DHSW} introduced blocking
+partitions to study powers of planar graphs. They first construct a \(6\)-blocking
+partition whose parts can be arbitrarily large~\cite[\S4, Claim~9]{DHSW}.
+Their refinement has width at most \(10\Delta^{80}(3612\Delta^{452}+900)\)
+for maximum degree \(\Delta\ge1\), but the blocking constant rises
+to \(222\)~\cite[Theorem~3.1]{DHSW}. They ask for the least \(\ell\)
+for which a width bound depending only on \(\Delta\) exists
+\cite[Open Problem~1]{DHSW}.
+
+We show that the blocking constant can be kept at six while the width
+remains polynomial in \(\Delta\).
+
+The proof applies to a wider class of graphs. A \emph{layering} of \(G\)
+is a map \(\lambda:V(G)\to\mathbb N\) whose values differ by at most one
+across each edge. The \emph{layered treewidth} of \(G\) is the least \(k\)
+for which \(G\) has a layering and a tree decomposition such that each
+bag meets each layer in at most \(k\) vertices.
+
+% lax begin Lax790473.Result
+\begin{theorem}\label{main}
+There is a function \(f:\mathbb N\to\mathbb N_{>0}\) such that every planar graph of maximum
+degree \(\Delta\) has a \(6\)-blocking partition of width at most
+\(f(\Delta)\), with
+\[
+ f(\Delta)\le 10^{33}(\Delta+1)^{27}
+ \qquad\text{and}\qquad
+ f(\Delta)=O(\Delta^{26}\log^4\Delta).
+\]
+% lax end
+% lax begin Lax790473.Treewidth
+More generally, for integers \(k,\Delta\ge1\), every graph of layered
+treewidth at most \(k\) and maximum degree at most \(\Delta\) has a
+\(6\)-blocking partition of width at most
+\[
+ F(k,\Delta)=500\cdot6300^3\,T^4\Delta^2(\Delta+1)^{24},
+ \qquad T=3072k\lceil\log_2(2k\Delta)\rceil .
+\]
+\end{theorem}
+% lax end
+
+% lax begin Lax790473.LowerBound
+The least blocking constant in the planar problem lies between
+\(2\) and \(6\).
+% lax begin Lax790473Proofs.lower
+For the lower bound, consider a complete binary tree of
+height \(h\).
+% lax begin Lax790473Proofs.obstruction
+In a \(1\)-blocking partition each internal vertex shares
+a part with a child. Otherwise its two children lie in distinct parts by
+connectedness and form a clean two-edge path through their parent.
+Following children in the root's part gives at least \(h+1\) vertices
+in that part, although the maximum degree is at most three.
+% lax end
+% lax end
+% lax end
+
+\smallskip\noindent\emph{Graphs on surfaces.}
+Dujmovi\'c, Morin and Wood~\cite[Theorem~12]{DMW} proved that graphs of
+Euler genus \(g\) have layered treewidth at most \(2g+3\). Thus the same
+blocking constant works on every surface, with width \(F(2g+3,\Delta)\)
+for \(\Delta\ge1\). Distel et al.~\cite[Theorem~3.2]{DHSW}
+obtained \(894\) for graphs of bounded Euler genus.
+
+\smallskip\noindent\emph{Powers of planar graphs.}
+For \(p\ge1\), the power \(G^p\) joins distinct vertices at distance at
+most \(p\) in \(G\). If \(G\) is planar of maximum degree \(\Delta\),
+then \(G^p\) is isomorphic to a subgraph of a strong product
+\(J\boxtimes P\boxtimes K_m\), where \(P\) is a path, \(m\) depends only
+on \(p\) and \(\Delta\), and
+\[
+ \tw(J)\le \binom{2\cdot 6+5+3}{3}-1=1139.
+\]
+Indeed, every planar graph embeds in \(H\boxtimes P'\boxtimes K_3\) for
+some path \(P'\) and some \(H\) of treewidth at most three~\cite{DJMMUW}.
+The reduction for powers in~\cite[\S1.1 and Lemma~3.3]{DHSW} then gives
+\(\binom{2\ell+8}{3}-1\) whenever the width is bounded in terms of
+\(\Delta\). For \(\ell=222\) this gives \(15\,288\,899\). The growth
+of the width bound affects only \(m\).
+
+\clearpage
+\section{Joining components across a separator}\label{sec:local}
+
+To cover a layer by small parts we work in a band around it. A separator
+lets us count the vertices added by short joins in each region separately.
+
+% lax begin Lax790473.Closure
+\begin{lemma}\label{local}
+For \(S\subseteq V(H)\) there is a set \(C\supseteq S\) such that every
+walk of at most seven edges in \(H\) meets at most one component of
+\(H[C]\). If \(L\) contains all external neighbours of \(K\), then
+\begin{equation}\label{eq:local}
+ \card{C\cap K}\le 7\card{S\cap K}+12\card L .
+\end{equation}
+In particular \(\card C\le7\card S\). For any layering \(h\) of \(H\)
+vanishing on \(S\), if \(\card S\le2^d\), then \(2h(x)\le15+7d\)
+for every \(x\in C\).
+\end{lemma}
+% lax end
+
+% lax begin Lax790473Proofs.PolynomialSix.closureBounds
+\begin{proof}
+Call the vertices of \(S\) seeds. For each \(K,L\) as above, let \(m\)
+count the components of \(H[C]\) meeting \(K\cup L\). Impose the bounds
+\begin{equation}\label{eq:account}
+ \card{C\cap K}+6m\le7\card{S\cap K}+12\card{C\cap L},
+ \qquad 2^{2h(x)}\le(4s)^7,
+\end{equation}
+where the second holds for every such \(h\) and each \(x\in C\), with
+\(s\) seeds in its component. Both hold for \(C=S\), since then
+\(m\le\card{S\cap K}+\card{S\cap L}\). Choose a largest such \(C\).
+
+Suppose a walk of length at most seven meets two components. Between
+successive visits to \(C\) in different components we obtain a subwalk
+whose interior avoids \(C\). Add its at most six internal vertices.
+If we add a vertex of \(L\), the right side of the first inequality
+increases by at least twelve, while \(m\) increases by at most one.
+If we add a vertex of \(K\) and none of \(L\), the whole interior
+lies in \(K\). Both ends lie in \(K\cup L\), so \(m\) decreases.
+In all other cases neither term on the left increases.
+
+Let the end heights be \(p,q\) and the two seed counts be \(s_1,s_2\).
+Every new vertex \(x\) satisfies \(2h(x)\le p+q+7\), whence
+\[
+  2^{2h(x)}\le 2^7\sqrt{(4s_1)^7(4s_2)^7}
+    =(8\sqrt{s_1s_2})^7\le(4(s_1+s_2))^7.
+\]
+Old seed counts cannot decrease. This contradicts maximality.
+Now~\eqref{eq:account} gives~\eqref{eq:local}, and taking \(K=V(H)\)
+and \(L=\varnothing\) gives the size bound. Since \(s\le2^d\),
+we have \(h(x)\le7+\lceil7d/2\rceil\), as required.
+\end{proof}
+% lax end
+
+Write \(\cl_H(S)\) for such a set. A separation of \(H\) is a pair of
+vertex sets covering all vertices and edges. Its order is the size of
+their intersection.
+
+% lax begin Lax790473.Separators
+Say that \(H\) admits \emph{balanced separations of order \(t\)} if, in
+every induced subgraph with a marked set \(W\) of size at least \(15t\),
+there is a separation of order at most \(t\) with at most \(2\card W/3\)
+marks strictly on either side. We take \(t\ge1\) and all parameters integral.
+% lax end
+
+% lax begin Lax790473.Boundary
+\begin{lemma}\label{sep}
+If \(H\) admits balanced separations of order \(t\), every
+\(W\subseteq V(H)\) extends to a set \(P\) of size at most \(2\card W\)
+such that each component of \(H-P\) has at most \(15t\) neighbours in \(P\).
+\end{lemma}
+% lax end
+% lax begin Lax790473Proofs.PolynomialSix.extendMarks
+\begin{proof}
+When \(\card W\ge5t\) we also require \(\card P\le2\card W-4t\).
+Induct on \(\card{V(H)}\). If \(\card W<15t\), take \(P=W\).
+Otherwise take a balanced separation \(U_1,U_2\) with separator
+\(D=U_1\cap U_2\). On side \(i\) mark \(W_i=(W\cap U_i)\cup D\).
+Each side is proper since at least \(\card W/3-t>0\) marks lie strictly
+on the other side. Also \(\card{W_i}\ge\card W/3\ge5t\) and
+\(\card{W_1}+\card{W_2}\le\card W+2t\).
+Apply induction to obtain \(P_1,P_2\). Their union has size at most
+\(2(\card W+2t)-8t=2\card W-4t\). Both contain \(D\), so each
+remaining component and all its neighbours lie on one side, where
+the inductive bound applies.
+\end{proof}
+% lax end
+
+% lax begin Lax790473.Transversal
+Call a graph \emph{\(t\)-thin} if every pairwise intersecting family of
+nonempty connected vertex sets can be met by at most \(t\) vertices.
+% lax end
+% lax begin Lax790473Proofs.balanced
+Such a graph admits balanced separations of order \(t\). In an induced
+subgraph with \(w\ge15t\) marks, hit the pairwise intersecting family of
+connected sets with more than \(w/2\) marks. Deleting the hitting set
+leaves components with at most \(w/2\) marks each. Take one with at
+least \(w/3\) marks, or accumulate smaller ones until reaching \(w/3\).
+Either way the union has at most \(2w/3\) marks. Put the hitting set
+on both sides.
+% lax end
+
+\clearpage
+\section{Blocking paths in a band}\label{sec:band}
+
+% lax begin Lax790473.Pairs
+\begin{lemma}\label{two}
+If \(H\) is \(t\)-thin and \(1\le D\) bounds its maximum degree,
+then \(H\) has a \(2\)-blocking partition of width at most \(1350tD^2\).
+\end{lemma}
+% lax end
+% lax begin Lax790473Proofs.PolynomialSix.twoBlocking
+\begin{proof}
+We use the detached levels argument of~\cite[Theorem~8.3]{DHSW}.
+% lax begin Lax790473Proofs.detached
+Put \(w=90tD\) and \(d=15D\). We construct a layering in which
+the neighbours of each vertex on the preceding level lie in a single
+component of that level. In any connected set lying on levels at least
+\(i\), at most \(wd^j\) vertices lie on levels \(i,\ldots,i+j\).
+
+In an induced subgraph prescribe \(s\) marks on level zero, with
+\(5t\le s\le30tD\). Writing \(n_j\) for the total number of vertices
+on levels zero through \(j\), require in addition
+\[
+ n_0\le3s-5t,\qquad 2t n_{j+1}\le(s-2t)wd^j\quad(j\ge0).
+\]
+These imply \(n_j\le wd^j\), giving the connected-set bound for \(i=0\).
+Start with \(5t\) arbitrary marks, or use just level zero if the graph
+has fewer vertices.
+
+Induct on the order of the subgraph. If \(s\ge15t\), split the marks
+as in Lemma~\ref{sep}. Each side has between \(5t\) and
+\(2s/3+t\le30tD\) marks. The two layerings agree on the separator at
+level zero. If its size is \(r\), the two mark counts sum to at most
+\(s+2r\). Thus the combined zeroth level has size at most
+\(3(s+2r)-10t-r\le3s-5t\), and the other inequalities follow by
+addition since \(2r\le2t\). Each connected set above level zero stays
+on one side, as does each vertex together with its preceding neighbours.
+
+If \(s<15t\), start with the marks and repeatedly add a vertex adjacent
+to two distinct current components. Each addition merges components,
+so the resulting level zero has size at most \(2s\le30t\). Mark its
+external neighbours, at most \(30tD\) vertices. Enlarge this set to
+\(5t\) marks if necessary and recurse on the remainder, raising its
+levels by one. If fewer than \(5t\) vertices remain, put them all on
+level one. The stopping rule gives the required neighbour property,
+and the connected-set bound for \(i>0\) is inherited. Finally
+\(2s\le3s-5t\) and \(n_{j+1}\le30t+wd^j\le(s-2t)wd^j/(2t)\).
+% lax end
+
+Take components within level zero and within each pair of levels
+\((1,2),(3,4),\ldots\). Each part has at most \(wd=1350tD^2\) vertices.
+A clean path must alternate between an even level and the next odd one.
+In three edges it has an internal vertex on the odd level whose two
+path neighbours lie in the same part, a contradiction.
+\end{proof}
+% lax end
+
+
+Write \(\nb{i}{H}{S}\) for the vertices at distance at most \(i\) from
+\(S\) in \(H\). If \(\Delta(H)\le\Delta\) and \(K,L\) are as in
+Lemma~\ref{local}, then
+\begin{equation}\label{eq:near}
+ \card{K\cap\nb{i}{H}{S}}\le(\Delta+1)^i(\card{S\cap K}+\card L).
+\end{equation}
+Indeed, a path from \(K\) to \(S\) either ends in \(S\cap K\) or
+first leaves \(K\) through \(L\). Taking a closed neighbourhood
+multiplies size by at most \(\Delta+1\).
+
+% lax begin Lax790473.BandLemma
+For \(\Delta\ge1\) set
+\[
+ q=(\Delta+1)^4,\qquad B=1500tq^2,\qquad M=14B,\qquad N=16Mq.
+\]
+\begin{lemma}\label{band}
+Let \(H\) admit balanced separations of order \(t\), have maximum degree
+at most \(\Delta\), and have a layering \(g\). If \(N\le2^d\) and
+\(15+7d\le2a\), then \(H\) has a \(6\)-blocking partition of width
+at most \(N\). Each part either lies in \(g\le2a\), or has size at
+most \(M\) and avoids \(g=0\).
+\end{lemma}
+% lax end
+% lax begin Lax790473Proofs.PolynomialSix.inBand
+\begin{proof}
+Call the vertices in \(I=\{v:g(v)\le a\}\) central and the rest outer.
+Recurse on connected induced subgraphs \(U\) with a prescribed set
+\(W\) of at most \(B\) vertices. Start in each component with no
+prescriptions. Whenever \(W\) is empty, choose one vertex as \(W\).
+Extend \(W\) to \(P\) by Lemma~\ref{sep}. First close the outer seeds,
+then close the central seeds in the remaining graph, as follows.
+\begin{align*}
+ S_Y &= P\setminus I, & Y&=\cl_U(S_Y),\\
+ S_X &=\bigl((P\cup\nb{4}{U}{Y})\cap I\bigr)\setminus Y,
+   & X&=\cl_{U-Y}(S_X).
+\end{align*}
+Take the components of \(U[Y]\) and \(U[X]\) as parts. In each
+component \(U'\) of \(U-(Y\cup X)\), prescribe
+\[
+ W'=V(U')\cap\nb{4}{U}{Y\cup X}.
+\]
+Each child is smaller since \(W\subseteq P\subseteq Y\cup X\).
+Every vertex left within four steps of \(Y\) is outer.
+
+\smallskip\noindent\emph{Size and position.}
+Since \(\card P\le2B\), Lemma~\ref{local} gives
+\(\card Y\le14B=M\), so \(\card X\le7(2B+qM)\le N\).
+Both seed sets have size at most \(2^d\). Apply Lemma~\ref{local}
+with the heights \(\max(0,a+1-g)\) on \(U\) and \(\max(0,g-a)\)
+on \(U-Y\), respectively. Each height vanishes on its seeds and
+is at most \(a\) on its closure. Hence \(g>0\) on \(Y\) and
+\(g\le2a\) on \(X\).
+
+\smallskip\noindent\emph{The prescribed set in a child.}
+Let \(K\) be the component of \(U-P\) containing \(U'\), and \(L\)
+its external neighbourhood in \(U\). Then \(\card L\le15t\).
+Since \(K\) misses \(P\), there are no outer seeds in \(K\).
+Apply~\eqref{eq:local} to \(K\) in \(U\) and to \(K\setminus Y\)
+in \(U-Y\). Using~\eqref{eq:near} for the neighbourhoods gives
+\begin{align*}
+ \card{Y\cap K}&\le12(15t)=180t,\\
+ \card{S_X\cap K}&\le q(180t+15t)=195tq,\\
+ \card{X\cap K}&\le7(195tq)+180t=1365tq+180t,\\
+ \card{W'}&\le q(1365tq+375t)\le1500tq^2=B,
+\end{align*}
+where \(q\ge16\). The bound is independent of the depth of the call.
+
+\smallskip\noindent\emph{Blocking.}
+On a clean path of at most seven edges in \(U\), at most one vertex
+lies in \(Y\). Each run avoiding \(Y\) meets \(X\) at most once.
+Consequently such a path lying wholly in \(W\) has at most three
+vertices, since \(W\subseteq Y\cup X\). If all its vertices are also
+outer, it has at most one vertex, since then it lies in \(Y\).
+
+Suppose a clean path has seven edges. Follow it to the first call
+whose \(Y\cup X\) it meets. Until then it lies in a single child at
+each step. If it meets \(Y\) at \(v\), take the first four vertices
+on a longer side of \(v\). At most one belongs to \(X\). Each remaining
+run lies in a single child, is prescribed there and consists of outer
+vertices. By the preceding observation in that child, each run has at
+most one vertex. This accounts for at most three of the four vertices.
+
+If the path avoids \(Y\), it meets \(X\) at a unique vertex \(v\).
+The four vertices on a longer side now all lie in one child and are
+prescribed there, again impossible. Any longer clean path would contain
+one of seven edges.
+\end{proof}
+% lax end
+
+\section{From bands to a partition of the graph}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+% lax begin Lax790473Proofs.PolynomialSix.treewidthChecked
+We use a layering \(\lambda\) for which every pairwise intersecting
+family of nonempty connected vertex sets can be met by a set using at
+most \(k\) vertices per layer. A tree decomposition of layered width
+\(k\) gives this property. The bags meeting each connected set form
+a subtree, and these subtrees pairwise intersect. By the Helly property
+of subtrees, one bag meets the whole family.
+
+% lax end
+For the planar case we can obtain this property directly with \(k=3\).
+% lax begin Lax790473Proofs.layeredThree
+We take a planar graph to be a subgraph of the one-skeleton of a
+finite sphere triangulation. Use the levels of a breadth-first tree of
+the triangulation. In the dual, keep just the edges complementary to
+the tree. For each vertex \(v\), the faces incident with its descendant
+subtree are connected in this dual subgraph. To see this, work upwards.
+Traverse the faces around \(v\), omitting the crossing of its parent
+edge. Across each child edge the two faces are joined through the
+child's connected face set. All other crossings use retained dual
+edges. At the root this proves connectivity, so Euler's formula gives
+a dual tree. Adjacent vertices share an incident face. Thus each
+connected set gives a subtree of faces, and Helly gives a common face.
+The three paths from its corners to the root meet the entire family
+and use at most three vertices per layer.
+% lax end
+
+% lax begin Lax790473Proofs.PolynomialSix.treewidthChecked
+For \(\Delta\ge1\) set
+\[
+ b=\lceil\log_2(2k\Delta)\rceil,\quad R=320b,\quad a=156b,\quad t=3kR.
+\]
+With the constants of Lemma~\ref{band},
+\(N=161280000(2k)b(\Delta+1)^{12}\).
+Since \(2k,b,\Delta+1\le 2^b\),
+\[
+ N\le2^{28+14b}\le2^{42b},\qquad 15+7(42b)\le2a,\qquad 2a+7<R .
+\]
+
+\smallskip\noindent\emph{Covering the selected layers.}
+Select the layers indexed by multiples of \(3R\). Let \(g(v)\) be the
+distance from \(\lambda(v)\) to the closest such index. This is a
+layering. The subgraph on \(g\le R\) is a union of disjoint bands,
+each spanning at most \(2R+1\le3R\) layers. It is \(t\)-thin since
+a pairwise intersecting family lies in one band and we can restrict
+its hitting set to that band. Apply Lemma~\ref{band} with \(d=42b\).
+
+Keep every part lying wholly in \(g\le2a\). These parts cover the
+selected layers. Every remaining band part has size at most \(M\).
+The vertices \(Z\) outside the kept parts lie in strips between
+consecutive selected layers. Thus \(G[Z]\) is \(t\)-thin by the same
+argument.
+
+
+\begin{figure}[!t]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+  \fill[black!7] (-1.9,0) rectangle (1.9,0.65);
+  \foreach \x in {-6,-3.8,-1.9,1.9,3.8,6}
+    \draw[thin] (\x,0.65) -- (\x,-0.09);
+  \draw[thin] (-6,0)--(6,0);
+  \draw[thick] (0,-0.09)--(0,0.65);
+  \foreach \x/\lab in {-6/{c-R},-3.8/{c-2a},-1.9/{c-a},0/c,
+                        1.9/{c+a},3.8/{c+2a},6/{c+R}}
+    \node[below] at (\x,-0.10) {\(\lab\)};
+  \draw[<->] (-3.8,0.95)--(3.8,0.95)
+    node[midway,fill=white,inner sep=3pt] {range of the kept parts};
+  \foreach \x in {-4.9,4.9} \node at (\x,0.33) {\(>7\)};
+\end{tikzpicture}
+\caption{A band around layer \(c\), drawn schematically. A path of
+seven edges meeting a kept part cannot leave the band.}
+\label{fig:band}
+\end{figure}
+
+\smallskip\noindent\emph{Completing the partition.}
+In \(G[Z]\), contract each remaining band part to a vertex, leaving
+all other vertices as singletons. Suppress loops and parallel edges.
+The resulting graph \(J\) has maximum degree at most \(M\Delta\).
+It is \(t\)-thin since any pairwise intersecting family of connected
+sets lifts to such a family in \(G[Z]\), and a hitting set projects
+to a hitting set. Apply Lemma~\ref{two} to \(J\) and lift its parts
+by taking unions of the sets they represent. The lifted parts are
+connected and, together with the kept parts, form a partition \(\cP\).
+
+Suppose a \(\cP\)-clean path has seven edges. If it meets a kept part,
+then \(g\le2a+7<R\) along the whole path (Figure~\ref{fig:band}).
+No original band part was split, so the path was clean in the band,
+contrary to Lemma~\ref{band}. Otherwise the path lies in \(G[Z]\)
+and uses at most one vertex of each contracted set. It projects to
+a clean path of the same length in \(J\), contrary to Lemma~\ref{two}.
+
+\smallskip\noindent\emph{Width.}
+The two radius-four neighbourhoods give \(M=21000t(\Delta+1)^8\).
+The degree bound in \(J\) contributes two factors of \(M\), and
+lifting contributes a third. Each lifted part thus has size at most
+\[
+ 1350t(M\Delta)^2M
+ =1350\cdot960^4\cdot21000^3(kb)^4\Delta^2(\Delta+1)^{24}.
+\]
+This also bounds \(N=16Mq\), since \(q\le M\).
+As \(1350\cdot960^4\cdot21000^3\le500\cdot3072^4\cdot6300^3\),
+the claimed bound \(F(k,\Delta)\) follows.
+% lax end
+
+% lax begin Lax790473Proofs.PolynomialSix.combinedChecked
+For planar graphs set \(f(0)=1\) and \(f(\Delta)=F(3,\Delta)\) for
+\(\Delta\ge1\). Singletons suffice at degree zero. Otherwise
+\(T=9216b\), where \(b=\lceil\log_2(6\Delta)\rceil\). For
+\(\Delta\ge4\), \(b\le3\log_2\Delta\) and \(\Delta+1\le2\Delta\),
+giving the asserted asymptotic estimate.
+% lax begin Lax790473Proofs.PolynomialSix.mainChecked
+For every integer \(j\ge0\), \(j^4\le21\cdot2^j\).
+Check \(j\le6\) directly and use \((1+1/j)^4\le(7/6)^4<2\)
+thereafter. Consequently
+\[
+ b^4\le21\cdot2^b<252\Delta\le256\Delta .
+\]
+Since \(500\cdot6300^3\cdot9216^4\cdot256<10^{33}\),
+we obtain \(f(\Delta)\le10^{33}(\Delta+1)^{27}\).
+% lax end
+\end{proof}
+% lax end
+
+\begin{thebibliography}{9}
+\bibitem{DHSW}
+M.~Distel, R.~Hickingbotham, M.~T.~Seweryn and D.~R.~Wood,
+\href{https://doi.org/10.5802/igt.4}{Powers of planar graphs, product
+structure, and blocking partitions}, \emph{Innov. Graph Theory}
+\textbf{1} (2024), 39--86.
+\bibitem{DJMMUW}
+V.~Dujmovi\'c, G.~Joret, P.~Micek, P.~Morin, T.~Ueckerdt and D.~R.~Wood,
+\href{https://doi.org/10.1145/3385731}{Planar graphs have bounded
+queue-number}, \emph{J. ACM} \textbf{67} (2020), no.~4, Art.~22, 38~pp.
+\bibitem{DMW}
+V.~Dujmovi\'c, P.~Morin and D.~R.~Wood,
+\href{https://doi.org/10.1016/j.jctb.2017.05.006}{Layered separators in
+minor-closed graph classes with applications}, \emph{J. Combin. Theory
+Ser.~B} \textbf{127} (2017), 111--147.
+\end{thebibliography}
+\end{document}

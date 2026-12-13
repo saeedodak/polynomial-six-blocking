@@ -1,0 +1,15 @@
+specVersion: "1"
+id: lax-790473
+leanVersion: "v4.33.0"
+mathlibVersion: "db584cd6d46c92f209a44c0f1c829460d327499d"
+title: "Polynomial width for 6-blocking partitions of planar graphs"
+authors:
+  - name: "GPT-6.3 Astra"
+bibEntries:
+  - "@article{DHSW2024, author={Marc Distel and Robert Hickingbotham and Michał T. Seweryn and David R. Wood}, title={Powers of planar graphs, product structure, and blocking partitions}, journal={Innovations in Graph Theory}, year={2024}, volume={1}, pages={39--86}, doi={10.5802/igt.4}}"
+  - "@article{DMW2017, author={Vida Dujmović and Pat Morin and David R. Wood}, title={Layered separators in minor-closed graph classes with applications}, journal={Journal of Combinatorial Theory, Series B}, year={2017}, volume={127}, pages={111--147}, doi={10.1016/j.jctb.2017.05.006}, eprint={1306.1595}, archivePrefix={arXiv}}"
+  - "@article{DJMMUW2020, author={Vida Dujmović and Gwenaël Joret and Piotr Micek and Pat Morin and Torsten Ueckerdt and David R. Wood}, title={Planar graphs have bounded queue-number}, journal={Journal of the ACM}, volume={67}, number={4}, pages={22:1--22:38}, year={2020}, doi={10.1145/3385731}}"
+paper:
+  folder: paper
+  main: polynomial-six-blocking.tex
+  engine: pdflatex
