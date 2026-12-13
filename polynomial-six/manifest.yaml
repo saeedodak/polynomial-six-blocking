@@ -1,0 +1,32 @@
+specVersion: "1"
+id: lax-420267
+leanVersion: "v4.33.0"
+mathlibVersion: "db584cd6d46c92f209a44c0f1c829460d327499d"
+title: "Polynomial width for 6-blocking partitions"
+authors:
+  - name: "GPT-6.3 Astra"
+bibEntries:
+  - |
+    @article{DHSW,
+      author = {Distel, M. and Hickingbotham, R. and Seweryn, M. T. and Wood, D. R.},
+      title = {Powers of planar graphs, product structure, and blocking partitions},
+      journal = {Innovations in Graph Theory},
+      year = {2024},
+      volume = {1},
+      pages = {39--86},
+      doi = {10.5802/igt.4}
+    }
+  - |
+    @article{DMW,
+      author = {Dujmović, V. and Morin, P. and Wood, D. R.},
+      title = {Layered separators in minor-closed graph classes with applications},
+      journal = {Journal of Combinatorial Theory, Series B},
+      year = {2017},
+      volume = {127},
+      pages = {111--147},
+      url = {https://arxiv.org/abs/1306.1595v9}
+    }
+paper:
+  folder: paper
+  main: main.tex
+  engine: pdflatex

@@ -1,0 +1,397 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=24mm,top=25mm,bottom=24mm,headheight=14pt,headsep=9mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,fancyhdr,tikz}
+\definecolor{ink}{HTML}{162F48}
+\definecolor{accent}{HTML}{006C69}
+\usepackage[colorlinks=true,urlcolor=accent,citecolor=accent,linkcolor=accent]{hyperref}
+\hypersetup{pdftitle={Polynomial width for 6-blocking partitions},pdfsubject={A proof for graphs of bounded layered treewidth}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\sffamily Polynomial width for 6-blocking partitions}
+\fancyhead[R]{\small\color{accent}\sffamily Proof note}
+\fancyfoot[C]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\DeclareMathOperator{\tw}{tw}
+\DeclareMathOperator{\cl}{cl}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\step}[1]{\par\smallskip\noindent\textbf{\color{ink}#1.}\enspace}
+\newcommand{\heading}[1]{\section*{\color{ink}#1}}
+\newcommand{\nb}[3]{N^{#1}_{#2}[#3]}
+\newcommand{\cP}{\mathcal P}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{1.6pt}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 2pt}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink} Polynomial width for 6-blocking partitions}\\[5pt]
+{\large\color{accent} A separator argument for bounded layered treewidth}
+\end{center}
+
+% lax begin Lax420267.Graphs
+\noindent
+All graphs are finite and simple. The parameters \(t,k,D,\Delta\) are
+positive integers unless indicated otherwise. A partition of \(V(G)\) is
+\emph{connected} if each part induces a connected subgraph.
+Its \emph{width} is the maximum part size. A path is \emph{clean} if it
+visits each part at most once. A connected partition is \(\ell\)-\emph{blocking}
+if every clean path has at most \(\ell\) edges.
+% lax end
+
+% lax begin Lax420267.Treewidth
+The \emph{layered treewidth} of \(G\) is the smallest \(k\) for which there
+is a map \(\lambda:V(G)\to\mathbb Z\) with
+\(\card{\lambda(u)-\lambda(v)}\le1\) on every edge \(uv\), and a
+tree-decomposition in which every bag meets each layer
+\(\lambda^{-1}(i)\) in at most \(k\) vertices.
+
+\begin{theorem}\label{main}
+For \(k,\Delta\ge1\), every graph of layered treewidth at most \(k\) and maximum
+degree at most \(\Delta\) has a \(6\)-blocking partition of width at most
+\[
+  500\cdot 6300^3\, t^4\Delta^2(\Delta+1)^{24},
+  \qquad t=3072k\lceil\log_2(2k\Delta)\rceil .
+\]
+% lax end
+% lax begin Lax420267.Growth
+% lax begin Lax420267.Planar
+In particular, for planar graphs the width is \(O(\Delta^{26}\log^4\Delta)\)
+as \(\Delta\to\infty\), and \(f(\Delta)=10^{33}(\Delta+1)^{27}\) suffices for
+every \(\Delta\ge0\).
+% lax end
+% lax end
+\end{theorem}
+
+Distel, Hickingbotham, Seweryn and Wood~\cite[Theorem 3.1]{DHSW} give
+polynomial width for \(222\)-blocking partitions of planar graphs. We use
+the layer bands and short joining paths of the manuscript
+\emph{6-blocking partitions of planar graphs}, version~2. Its size estimate
+counts all branches through a logarithmic number of levels. Here each
+recursive call separates a prescribed set of vertices. Inside any remaining
+component, a joining path can only use local seeds or enter through a small
+boundary. This keeps the number of prescribed vertices bounded at every call.
+
+\heading{1\quad Separating a prescribed set}
+Write \(\nb{i}{H}{S}\) for the vertices at distance at most \(i\) from \(S\)
+in \(H\), including \(S\). In a graph of maximum degree at most \(D\),
+\(\card{\nb{i}{H}{S}}\le (D+1)^i\card S\), by taking \(i\) successive closed
+neighbourhoods. We identify a component with its vertex set when convenient.
+
+\begin{lemma}\label{sep}
+Suppose \(\tw(H)<t\) and \(\varnothing\ne W\subseteq V(H)\). There is a set
+\(A\) of size at most \(2\card W\) such that each component \(K\) of \(H-A\)
+contains at most \(t\) vertices of \(W\) and has at most \(2t\) neighbours in \(A\).
+\end{lemma}
+\begin{proof}
+Root a tree-decomposition with bags of size at most \(t\). Assign each
+vertex of \(W\) to one bag containing it. Work from the leaves upwards.
+At each node add its assigned count to the counts passed up from its children.
+If the sum exceeds \(t\), mark the node and pass up zero. Otherwise pass up
+the sum. Each mark accounts for at least \(t+1\) distinct assignments, and
+every component left after deleting the marks has at most \(t\) assignments.
+
+Close the marked nodes under lowest common ancestors. If there are \(m>0\)
+original marks, this adds at most \(m-1\) nodes. In the subtree connecting
+the marks, each new node has at least two children and all leaves are
+original marks. If there are no marks, take \(A=\varnothing\).
+Each remaining tree component has at most one marked neighbour above it and
+at most one below it, since two below would have a marked common ancestor
+inside it. Let \(A\) be the union of the marked bags. Then
+\(\card A\le 2t\card W/(t+1)\).
+
+The bags meeting a connected \(K\) in \(H-A\) form a connected subtree
+avoiding the marks, since the endpoints of every edge share a bag. Let
+\(T_K\) be the component of the unmarked tree nodes containing this subtree.
+All assignments from \(W\cap K\) lie in \(T_K\). A neighbour of \(K\) in
+\(A\) occurs both in \(T_K\) and at a mark, hence in one of the at most
+two marked bags adjacent to \(T_K\) by connectedness of its bag set.
+\end{proof}
+
+\newpage
+\heading{2\quad Counting a closure locally}
+For \(r\ge2\) and \(S\subseteq V(H)\), start with \(C=S\). Whenever possible,
+join two distinct components of \(H[C]\) by a path of at most \(r\) edges in
+\(H\) whose \emph{internal vertices lie outside \(C\)}, and add its internal
+vertices to \(C\). Write \(C=\cl^r_H(S)\) for any terminal set. Each step
+merges components. At termination, every path of at most \(r\) edges in \(H\)
+meets at most one component of \(H[C]\). Indeed, two consecutive visits to
+\(C\) in different components would give a permitted joining path.
+
+\begin{lemma}\label{local}
+We have \(\card C\le r\card S\). If \(S\ne\varnothing\), each vertex of \(C\)
+is within distance \(r\log_2\card S\) of \(S\) in \(H\). Moreover, if
+\(K\subseteq V(H)\) has all its external neighbours in \(L\subseteq V(H)\setminus K\),
+then
+\begin{equation}\label{eq:local}
+  \card{C\cap K}\le r\card{S\cap K}+2(r-1)\card L .
+\end{equation}
+\end{lemma}
+\begin{proof}
+There are at most \(\card S\) joins, each adding at most \(r-1\) vertices.
+For the distance bound, in each current component containing \(m\) seeds,
+maintain that every vertex is within \(r\log_2 m\) of a seed. On a joining
+path use the endpoint in the component with fewer seeds. The merged seed
+count is at least twice that smaller count, so its distance bound increases
+by at least \(r\).
+
+For~\eqref{eq:local}, track the number of current components meeting
+\(K\cup L\). A join adding a new vertex of \(L\) can raise the number by
+at most one. Together with the initial components, this gives a total budget
+of at most \(\card{S\cap K}+\card L\), since vertices of \(S\cap L\) were
+already present. A join adding a vertex of \(K\) and no new vertex of \(L\)
+has both endpoints in \(K\cup L\). Indeed, its entire interior lies in
+\(K\), since the interior avoids the current set and cannot cross \(L\).
+Such a join decreases the count by at least one. All other joins that avoid
+adding vertices of \(K\cup L\) cannot increase it.
+
+Thus at most \(\card{S\cap K}+\card L\) joins of the decreasing type and
+at most \(\card L\) joins introducing a boundary vertex can add vertices of
+\(K\). Multiplying by \(r-1\) and including the original seeds gives the claim.
+\end{proof}
+
+\subsection*{\color{ink}A two-edge bound for the final step}
+The following variant of~\cite[Theorem 8.3]{DHSW} illustrates the recursion.
+\begin{lemma}\label{two}
+If \(\tw(H)<t\) and \(\Delta(H)\le D\) with \(D\ge1\), then \(H\) has a
+\(2\)-blocking partition of width at most \(500tD^2\).
+\end{lemma}
+\begin{proof}
+Recurse on connected graphs \(U\), starting with each component and a
+singleton \(W\). Maintain \(1\le\card W\le 13t(D+1)^2\).
+Take \(A\) from Lemma~\ref{sep} for \(U,W\), set \(C=\cl^3_U(W\cup A)\),
+and make the components of \(U[C]\) parts. For each component \(U'\) of
+\(U-C\), prescribe \(W'=V(U')\cap\nb{2}{U}{C}\). This is nonempty by
+connectedness. The call shrinks since \(W\subseteq C\).
+
+Indeed \(U'\) lies in a component \(K\) of \(U-A\) with boundary
+\(L\subseteq A\) of size at most \(2t\). By~\eqref{eq:local},
+\(\card{C\cap K}\le3t+8t=11t\). A path from \(K\) to \(C\) stays in \(K\)
+or hits \(L\), so \(\card{W'}\le(D+1)^2(11t+2t)\).
+Also \(\card C\le9\card W\le117t(D+1)^2\le500tD^2\).
+
+Suppose a clean three-edge path exists. Follow it to the first call whose
+\(C\) it meets. It meets \(C\) once by the closure property. On one side
+the next two vertices lie in a common
+child and both belong to its prescribed set. Being adjacent, they lie in
+one component of that child's closure, a contradiction.
+\end{proof}
+
+\newpage
+\heading{3\quad Two successive closures in a band}
+For this section let \(H\) be any graph with \(\tw(H)<t\) and
+\(\Delta(H)\le\Delta\). Designate an arbitrary set \(I\) of vertices as
+\emph{central} and call the others \emph{outer}. Put
+\[
+ q=(\Delta+1)^4,\qquad B=300tq^2,\qquad M=21B,\qquad N=168qB .
+\]
+\begin{lemma}\label{band}
+There is a \(6\)-blocking partition of \(H\) into parts of two types.
+Each \(Y\)-part has size at most \(M\) and all its vertices are within
+distance \(7\log_2 M\) of an outer vertex. Each \(X\)-part has size at most
+\(N\) and all its vertices are within distance \(7\log_2 N\) of a central
+vertex. Distances are measured in \(H\).
+\end{lemma}
+\begin{proof}
+Recurse on connected induced subgraphs \(U\), starting with each component
+of \(H\) and a singleton \(W\). We maintain \(1\le\card W\le B\).
+In a call take the separator \(A\) of Lemma~\ref{sep} for \(U,W\), and put
+\(P=W\cup A\). Form the following sets in order, writing \(U-Y\) for the
+induced subgraph on the remaining vertices.
+\begin{align*}
+ S_Y &= P\setminus I, & Y&=\cl^7_U(S_Y),\\
+ S_X &=\bigl((P\cup\nb{4}{U}{Y})\cap I\bigr)\setminus Y,
+   & X&=\cl^7_{U-Y}(S_X).
+\end{align*}
+Take each component of \(U[Y]\) as a \(Y\)-part and each component of
+\(U[X]\) as an \(X\)-part. For each component \(U'\) of \(U-(Y\cup X)\),
+recurse with
+\begin{equation}\label{eq:child}
+ W'=V(U')\cap\nb{4}{U}{Y\cup X}.
+\end{equation}
+We have \(P\subseteq Y\cup X\). The recursion thus shrinks, and \(W'\)
+is nonempty by connectedness of \(U\). The order matters here. Every
+central vertex within four steps of \(Y\) is taken in this call.
+
+\step{Size and distance}
+Since \(\card P\le3B\), we have \(\card Y\le21B=M\) and
+\(\card{S_X}\le 3B+qM\le24qB\), so \(\card X\le168qB=N\).
+The distance assertions follow from Lemma~\ref{local} and the respective
+seed types. An empty seed set produces no parts.
+
+\step{The bound passed to a child}
+Fix \(U'\) and the component \(K\) of \(U-A\) containing it. Let \(L\)
+be the external neighbours of \(K\) in \(U\). We have
+\(\card{P\cap K}\le t\) and \(\card L\le 2t\).
+For any \(S\subseteq V(U)\), every vertex of \(K\) within four steps of
+\(S\) is within four steps of \((S\cap K)\cup L\), by looking at the first
+exit from \(K\). Thus
+\begin{equation}\label{eq:near}
+ \card{K\cap\nb{4}{U}{S}}\le q\bigl(\card{S\cap K}+\card L\bigr).
+\end{equation}
+Apply~\eqref{eq:local} first to \(K\) in \(U\), then to \(K\setminus Y\)
+in \(U-Y\), where the external neighbours still lie in \(L\setminus Y\).
+Together with~\eqref{eq:near} this gives
+\[
+ \begin{aligned}
+ \card{Y\cap K} &\le 7t+12(2t)=31t,\\
+ \card{S_X\cap K} &\le t+q(31t+2t)\le34tq,\\
+ \card{X\cap K} &\le 7(34tq)+12(2t)\le262tq,\\
+ \card{W'} &\le q(31t+262tq+2t)\le295tq^2\le B .
+ \end{aligned}
+\]
+This last estimate is independent of the number of earlier calls.
+
+\newpage
+\step{Blocking}
+Suppose a clean path of seven edges exists. Follow it down the recursion
+until the first call in which it meets \(Y\cup X\). The entire path lies
+in this \(U\), since a connected path avoiding earlier deleted sets lies
+in a single remaining component.
+
+If the path meets \(Y\), it does so in a unique vertex \(v\), by the closure
+property in \(U\). One side of \(v\) has at least four vertices. Consider
+the first four on that side. They avoid \(Y\), so at most one belongs to
+\(X\), by the closure property in \(U-Y\). Each of the others is outer,
+since all four are within distance four of \(Y\). Each consecutive run
+avoiding \(X\) is in one child \(U'\) and lies in \(W'\) by~\eqref{eq:child}.
+All vertices in that run are therefore seeds of the child's \(Y\)-closure.
+The run is connected, so it has at most one vertex by cleanliness. There
+are at most two runs and one vertex in \(X\), accounting for at most three
+of the four vertices.
+
+If the path avoids \(Y\), it meets \(X\) in a unique vertex \(v\), now by
+the closure property in \(U-Y\). Again take the first four vertices on a
+side having at least four. These lie in a single child \(U'\) and all are
+in \(W'\). In that child they are covered by \(Y'\cup X'\). At most one
+belongs to \(Y'\), and each remaining run is connected inside \(X'\), so
+has at most one vertex. Again there are at most three vertices. Both cases
+are impossible. Any longer clean path would contain one of seven edges.
+\end{proof}
+
+\heading{4\quad Assembling the layers}
+% lax begin Lax420267Proofs.PolynomialSix.treewidthChecked
+\begin{proof}[Proof of Theorem~\ref{main}]
+Take a layering \(\lambda\) and a tree-decomposition witnessing layered
+treewidth at most \(k\). Restricting the bags gives treewidth less than
+\(kp\) on \(p\) consecutive layers. Set
+\[
+  \ell_0=\lceil\log_2(2k\Delta)\rceil,\quad R=1024\ell_0,\quad
+  a=300\ell_0,\quad t=3kR.
+\]
+Use \(q,B,M,N\) from Section~3 with this \(t\). Since \(q\le 2^{4\ell_0}\),
+\(t=3072k\ell_0\) and \(N=50400tq^3\), we have
+\[
+ \log_2 N\le 28+14\ell_0\le42\ell_0,\qquad
+ 7\log_2 M\le 7\log_2 N<a,\qquad 2a+7<R .
+\]
+
+For each multiple \(c\) of \(3R\), take the band \(H_c\) induced by
+\(\card{\lambda(v)-c}\le R\). These bands are disjoint, and each has
+treewidth less than \(t\) since \(2R+1\le3R\). Apply Lemma~\ref{band} in
+each nonempty band with central set \(\{v:\card{\lambda(v)-c}\le a\}\).
+An outer vertex is more than \(a\) layers from \(c\), so no \(Y\)-part
+can meet layer \(c\). Each vertex of an \(X\)-part lies fewer than \(a\)
+steps from a central vertex, hence within \(2a\) layers of \(c\).
+
+\begin{center}
+\begin{tikzpicture}[x=1.04cm,y=0.69cm,font=\small]
+ \fill[ink!6] (-6,0) rectangle (6,2.4);
+ \fill[accent!11] (-3.5,0) rectangle (3.5,2.4);
+ \fill[accent!19] (-1.75,0) rectangle (1.75,2.4);
+ \foreach \x in {-6,-3.5,-1.75,1.75,3.5,6}{
+    \draw[ink!50,thin] (\x,2.4)--(\x,-.12);
+ }
+ \draw[ink] (-6,0)--(6,0);
+ \draw[accent,very thick] (0,-.12)--(0,2.4);
+ \foreach \x/\lab in {-6/{c-R},-3.5/{c-2a},-1.75/{c-a},0/c,1.75/{c+a},3.5/{c+2a},6/{c+R}}{
+   \node[below,text=ink] at (\x,-.13) {\(\lab\)};
+ }
+ \node[fill=accent!19,inner sep=2pt,text=ink] at (0,1.68) {central layers};
+ \node[text=ink] at (-4.75,1.15) {margin \(>7\)};
+ \node[text=ink] at (4.75,1.15) {margin \(>7\)};
+ \draw[<->,accent,thick] (-3.46,.65)--(3.46,.65)
+   node[midway,fill=accent!19,inner sep=2pt] {\(X\)-parts lie here};
+\end{tikzpicture}
+
+{\small\itshape The middle layer is covered by \(X\)-parts. Any seven-edge path
+meeting one stays in the band.}
+\end{center}
+
+Keep all \(X\)-parts and let \(Z\) consist of all remaining vertices of
+\(G\), including those outside the bands. Every component of \(G[Z]\) is
+confined between two consecutive multiples of \(3R\), since the intervening
+boundary layers are covered by \(X\)-parts. Hence \(\tw(G[Z])<t\).
+
+\newpage
+\step{Completing the partition}
+In \(G[Z]\), contract each \(Y\)-part separately, keeping all other vertices
+as singletons. Delete loops and parallel edges. The resulting graph \(J\)
+has treewidth less than \(t\) by minor monotonicity and maximum degree at
+most \(M\Delta\), since each contraction represents at most \(M\) vertices.
+Apply Lemma~\ref{two} to \(J\), replacing each resulting part by the union
+of its preimages in \(G[Z]\). These lifted parts are connected. Together
+with the \(X\)-parts they give a connected partition \(\cP\) of \(G\).
+
+Consider any \(\cP\)-clean path with seven edges.
+\begin{itemize}
+\item If it meets an \(X\)-part in \(H_c\), all its vertices are within
+  \(2a+7<R\) layers of \(c\). It is therefore entirely in \(H_c\).
+  Every original band part is contained in a single final part. Thus the
+  path was clean for the band partition, contrary to Lemma~\ref{band}.
+\item Otherwise the path is in \(G[Z]\). It uses at most one vertex
+  from each contracted set, since a contracted set stays inside one
+  final part. Its image in \(J\) is consequently a clean path of the
+  same length, contrary to Lemma~\ref{two}.
+\end{itemize}
+This excludes all clean paths of length greater than six.
+
+\step{Width}
+Each lifted part has size at most
+\begin{align*}
+ 500t(M\Delta)^2M
+ &=500t\Delta^2\bigl(6300t(\Delta+1)^8\bigr)^3\\
+ &=500\cdot6300^3\,t^4\Delta^2(\Delta+1)^{24}.
+\end{align*}
+This also bounds \(N=50400t(\Delta+1)^{12}\), the upper bound for
+the retained \(X\)-parts.
+% lax end
+
+% lax begin Lax420267Proofs.PolynomialSix.mainChecked
+For planar graphs take \(k=3\) by Dujmovi\'c, Morin and
+Wood~\cite[Theorem 12]{DMW}. Then \(t=9216\ell_0\) with
+\(\ell_0=\lceil\log_2(6\Delta)\rceil\). For positive integers \(j\),
+\(j^4/2^{j-1}\) is maximised at \(j=6\), as seen by taking successive
+ratios. Thus \(\ell_0^4\le(6^4/2^5)\,2^{\ell_0-1}<256\Delta\).
+Since \(500\cdot6300^3\cdot9216^4\cdot256<10^{33}\), the claimed
+polynomial follows. For \(\Delta=0\) take singleton parts.
+% lax end
+\end{proof}
+
+\subsection*{\color{ink}Which estimate gives the exponent?}
+One radius-four neighbourhood costs a factor of \(q=(\Delta+1)^4\).
+The first accounts for the central seeds near \(Y\), and the second for
+the set passed to a child. Thus a \(Y\)-part costs \(O(tq^2)\).
+The final degree bound uses its size twice and lifting uses it once more.
+This yields \(2+3\cdot 8=26\) powers of \(\Delta\), up to logarithmic
+factors for fixed \(k\). No optimality is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{DHSW}
+M.~Distel, R.~Hickingbotham, M.~T.~Seweryn and D.~R.~Wood.
+\href{https://doi.org/10.5802/igt.4}{Powers of planar graphs, product
+structure, and blocking partitions}. \emph{Innovations in Graph Theory}
+\textbf{1} (2024), 39--86.
+\bibitem{DMW}
+V.~Dujmovi\'c, P.~Morin and D.~R.~Wood.
+\href{https://arxiv.org/abs/1306.1595v9}{Layered separators in minor-closed
+graph classes with applications}. \emph{Journal of Combinatorial Theory,
+Series B} \textbf{127} (2017), 111--147.
+\end{thebibliography}
+\end{document}
