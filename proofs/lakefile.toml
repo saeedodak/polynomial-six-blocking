@@ -1,5 +1,5 @@
-name = "Lax790473Proofs"
-defaultTargets = ["Lax790473Proofs"]
+name = "Lax278242Proofs"
+defaultTargets = ["Lax278242Proofs"]
 
 [leanOptions]
 autoImplicit = false
@@ -10,8 +10,8 @@ git = "https://github.com/leanprover-community/mathlib4"
 rev = "db584cd6d46c92f209a44c0f1c829460d327499d"
 
 [[require]]
-name = "Lax790473"
+name = "Lax278242"
 path = "../concepts"
 
 [[lean_lib]]
-name = "Lax790473Proofs"
+name = "Lax278242Proofs"

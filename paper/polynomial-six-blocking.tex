@@ -58,7 +58,7 @@ every path of seven edges visits some piece twice? Splitting a large
 piece reduces its size, but can separate the only two vertices that a
 path has in common with that piece.
 
-% lax begin Lax790473.Graphs
+% lax begin Lax278242.Graphs
 Let \(\cP\) be a partition of the vertex set of a finite simple graph \(G\).
 Its \emph{width} is the maximum size of a part. We call \(\cP\)
 \emph{connected} if each part induces a connected subgraph, and a path
@@ -85,7 +85,7 @@ across each edge. The \emph{layered treewidth} of \(G\) is the least \(k\)
 for which \(G\) has a layering and a tree decomposition such that each
 bag meets each layer in at most \(k\) vertices.
 
-% lax begin Lax790473.Result
+% lax begin Lax278242.Result
 \begin{theorem}\label{main}
 There is a function \(f:\mathbb N\to\mathbb N_{>0}\) such that every planar graph of maximum
 degree \(\Delta\) has a \(6\)-blocking partition of width at most
@@ -96,7 +96,7 @@ degree \(\Delta\) has a \(6\)-blocking partition of width at most
  f(\Delta)=O(\Delta^{26}\log^4\Delta).
 \]
 % lax end
-% lax begin Lax790473.Treewidth
+% lax begin Lax278242.Treewidth
 More generally, for integers \(k,\Delta\ge1\), every graph of layered
 treewidth at most \(k\) and maximum degree at most \(\Delta\) has a
 \(6\)-blocking partition of width at most
@@ -107,13 +107,13 @@ treewidth at most \(k\) and maximum degree at most \(\Delta\) has a
 \end{theorem}
 % lax end
 
-% lax begin Lax790473.LowerBound
+% lax begin Lax278242.LowerBound
 The least blocking constant in the planar problem lies between
 \(2\) and \(6\).
-% lax begin Lax790473Proofs.lower
+% lax begin Lax278242Proofs.lower
 For the lower bound, consider a complete binary tree of
 height \(h\).
-% lax begin Lax790473Proofs.obstruction
+% lax begin Lax278242Proofs.obstruction
 In a \(1\)-blocking partition each internal vertex shares
 a part with a child. Otherwise its two children lie in distinct parts by
 connectedness and form a clean two-edge path through their parent.
@@ -152,7 +152,7 @@ of the width bound affects only \(m\).
 To cover a layer by small parts we work in a band around it. A separator
 lets us count the vertices added by short joins in each region separately.
 
-% lax begin Lax790473.Closure
+% lax begin Lax278242.Closure
 \begin{lemma}\label{local}
 For \(S\subseteq V(H)\) there is a set \(C\supseteq S\) such that every
 walk of at most seven edges in \(H\) meets at most one component of
@@ -166,7 +166,7 @@ for every \(x\in C\).
 \end{lemma}
 % lax end
 
-% lax begin Lax790473Proofs.PolynomialSix.closureBounds
+% lax begin Lax278242Proofs.PolynomialSix.closureBounds
 \begin{proof}
 Call the vertices of \(S\) seeds. For each \(K,L\) as above, let \(m\)
 count the components of \(H[C]\) meeting \(K\cup L\). Impose the bounds
@@ -204,21 +204,21 @@ Write \(\cl_H(S)\) for such a set. A separation of \(H\) is a pair of
 vertex sets covering all vertices and edges. Its order is the size of
 their intersection.
 
-% lax begin Lax790473.Separators
+% lax begin Lax278242.Separators
 Say that \(H\) admits \emph{balanced separations of order \(t\)} if, in
 every induced subgraph with a marked set \(W\) of size at least \(15t\),
 there is a separation of order at most \(t\) with at most \(2\card W/3\)
 marks strictly on either side. We take \(t\ge1\) and all parameters integral.
 % lax end
 
-% lax begin Lax790473.Boundary
+% lax begin Lax278242.Boundary
 \begin{lemma}\label{sep}
 If \(H\) admits balanced separations of order \(t\), every
 \(W\subseteq V(H)\) extends to a set \(P\) of size at most \(2\card W\)
 such that each component of \(H-P\) has at most \(15t\) neighbours in \(P\).
 \end{lemma}
 % lax end
-% lax begin Lax790473Proofs.PolynomialSix.extendMarks
+% lax begin Lax278242Proofs.PolynomialSix.extendMarks
 \begin{proof}
 When \(\card W\ge5t\) we also require \(\card P\le2\card W-4t\).
 Induct on \(\card{V(H)}\). If \(\card W<15t\), take \(P=W\).
@@ -234,11 +234,11 @@ the inductive bound applies.
 \end{proof}
 % lax end
 
-% lax begin Lax790473.Transversal
+% lax begin Lax278242.Transversal
 Call a graph \emph{\(t\)-thin} if every pairwise intersecting family of
 nonempty connected vertex sets can be met by at most \(t\) vertices.
 % lax end
-% lax begin Lax790473Proofs.balanced
+% lax begin Lax278242Proofs.balanced
 Such a graph admits balanced separations of order \(t\). In an induced
 subgraph with \(w\ge15t\) marks, hit the pairwise intersecting family of
 connected sets with more than \(w/2\) marks. Deleting the hitting set
@@ -251,16 +251,16 @@ on both sides.
 \clearpage
 \section{Blocking paths in a band}\label{sec:band}
 
-% lax begin Lax790473.Pairs
+% lax begin Lax278242.Pairs
 \begin{lemma}\label{two}
 If \(H\) is \(t\)-thin and \(1\le D\) bounds its maximum degree,
 then \(H\) has a \(2\)-blocking partition of width at most \(1350tD^2\).
 \end{lemma}
 % lax end
-% lax begin Lax790473Proofs.PolynomialSix.twoBlocking
+% lax begin Lax278242Proofs.PolynomialSix.twoBlocking
 \begin{proof}
 We use the detached levels argument of~\cite[Theorem~8.3]{DHSW}.
-% lax begin Lax790473Proofs.detached
+% lax begin Lax278242Proofs.detached
 Put \(w=90tD\) and \(d=15D\). We construct a layering in which
 the neighbours of each vertex on the preceding level lie in a single
 component of that level. In any connected set lying on levels at least
@@ -315,7 +315,7 @@ Indeed, a path from \(K\) to \(S\) either ends in \(S\cap K\) or
 first leaves \(K\) through \(L\). Taking a closed neighbourhood
 multiplies size by at most \(\Delta+1\).
 
-% lax begin Lax790473.BandLemma
+% lax begin Lax278242.BandLemma
 For \(\Delta\ge1\) set
 \[
  q=(\Delta+1)^4,\qquad B=1500tq^2,\qquad M=14B,\qquad N=16Mq.
@@ -328,7 +328,7 @@ at most \(N\). Each part either lies in \(g\le2a\), or has size at
 most \(M\) and avoids \(g=0\).
 \end{lemma}
 % lax end
-% lax begin Lax790473Proofs.PolynomialSix.inBand
+% lax begin Lax278242Proofs.PolynomialSix.inBand
 \begin{proof}
 Call the vertices in \(I=\{v:g(v)\le a\}\) central and the rest outer.
 Recurse on connected induced subgraphs \(U\) with a prescribed set
@@ -397,7 +397,7 @@ one of seven edges.
 \section{From bands to a partition of the graph}
 
 \begin{proof}[Proof of Theorem~\ref{main}]
-% lax begin Lax790473Proofs.PolynomialSix.treewidthChecked
+% lax begin Lax278242Proofs.PolynomialSix.treewidthChecked
 We use a layering \(\lambda\) for which every pairwise intersecting
 family of nonempty connected vertex sets can be met by a set using at
 most \(k\) vertices per layer. A tree decomposition of layered width
@@ -407,7 +407,7 @@ of subtrees, one bag meets the whole family.
 
 % lax end
 For the planar case we can obtain this property directly with \(k=3\).
-% lax begin Lax790473Proofs.layeredThree
+% lax begin Lax278242Proofs.layeredThree
 We take a planar graph to be a subgraph of the one-skeleton of a
 finite sphere triangulation. Use the levels of a breadth-first tree of
 the triangulation. In the dual, keep just the edges complementary to
@@ -423,7 +423,7 @@ The three paths from its corners to the root meet the entire family
 and use at most three vertices per layer.
 % lax end
 
-% lax begin Lax790473Proofs.PolynomialSix.treewidthChecked
+% lax begin Lax278242Proofs.PolynomialSix.treewidthChecked
 For \(\Delta\ge1\) set
 \[
  b=\lceil\log_2(2k\Delta)\rceil,\quad R=320b,\quad a=156b,\quad t=3kR.
@@ -500,13 +500,13 @@ As \(1350\cdot960^4\cdot21000^3\le500\cdot3072^4\cdot6300^3\),
 the claimed bound \(F(k,\Delta)\) follows.
 % lax end
 
-% lax begin Lax790473Proofs.PolynomialSix.combinedChecked
+% lax begin Lax278242Proofs.PolynomialSix.combinedChecked
 For planar graphs set \(f(0)=1\) and \(f(\Delta)=F(3,\Delta)\) for
 \(\Delta\ge1\). Singletons suffice at degree zero. Otherwise
 \(T=9216b\), where \(b=\lceil\log_2(6\Delta)\rceil\). For
 \(\Delta\ge4\), \(b\le3\log_2\Delta\) and \(\Delta+1\le2\Delta\),
 giving the asserted asymptotic estimate.
-% lax begin Lax790473Proofs.PolynomialSix.mainChecked
+% lax begin Lax278242Proofs.PolynomialSix.mainChecked
 For every integer \(j\ge0\), \(j^4\le21\cdot2^j\).
 Check \(j\le6\) directly and use \((1+1/j)^4\le(7/6)^4<2\)
 thereafter. Consequently

@@ -13,7 +13,7 @@ def require(condition, message):
         raise SystemExit(message)
 
 
-require(record["id"] == "lax-790473", "Expected lax-790473.")
+require(record["id"] == "lax-278242", "Expected lax-278242.")
 require(record.get("localValidation", {}).get("replay") is True,
         "Run lax build --replay . first.")
 claims = {s["id"] for c in record["concepts"] for s in c["statements"]}

@@ -4,13 +4,13 @@
 
 Every finite planar graph of maximum degree $\Delta$ has a connected partition of width at most $f(\Delta)$ such that every path meeting each part at most once has at most six edges. The same positive function satisfies $f(\Delta)\le 10^{33}(\Delta+1)^{27}$ for all degrees and $f(\Delta)=O(\Delta^{26}\log^4\Delta)$.
 
-[Manuscript](paper/polynomial-six-blocking.tex) · [Planar statement](concepts/Lax790473/Result.lean) · [Layered statement](concepts/Lax790473/Treewidth.lean) · [Main proofs](proofs/Lax790473Proofs/Polynomial.lean)
+[Manuscript](paper/polynomial-six-blocking.tex) · [Planar statement](concepts/Lax278242/Result.lean) · [Layered statement](concepts/Lax278242/Treewidth.lean) · [Main proofs](proofs/Lax278242Proofs/Polynomial.lean)
 
 ## What is formalized
 
 The Lax concepts state Theorem 1, Lemmas 2–5, and supporting results including the binary tree obstruction. The Lean proofs use the same recursive construction and constants as the manuscript. The introduction's discussion of Euler genus and strong products uses published results. The cited external theorems and their applications are outside the Lean development. The optional audit checks the numerical substitution giving 1139.
 
-Planarity means an injective adjacency-preserving map into the one-skeleton of a finite combinatorial sphere triangulation. See [Sphere.lean](concepts/Lax790473/Sphere.lean). Equivalence with drawing-based definitions is outside this project. The partition assigns each vertex its entire part. Connectivity in the planar claim is mathlib's induced-subgraph connectivity. The path test includes both endpoints.
+Planarity means an injective adjacency-preserving map into the one-skeleton of a finite combinatorial sphere triangulation. See [Sphere.lean](concepts/Lax278242/Sphere.lean). Equivalence with drawing-based definitions is outside this project. The partition assigns each vertex its entire part. Connectivity in the planar claim is mathlib's induced-subgraph connectivity. The path test includes both endpoints.
 
 ## Reproducing the checks
 
@@ -34,16 +34,16 @@ The `% lax begin` and `% lax end` comments are ignored by ordinary LaTeX. Lax us
 
 | Passage | Proof |
 | --- | --- |
-| Theorem 1, planar graph and layered treewidth bounds | [Polynomial](proofs/Lax790473Proofs/Polynomial.lean), [Growth](proofs/Lax790473Proofs/Growth.lean), [Numbers](proofs/Lax790473Proofs/Numbers.lean) |
-| The binary tree obstruction and its planar realization | [Binary](proofs/Lax790473Proofs/Binary.lean), [Embed](proofs/Lax790473Proofs/Embed.lean) |
-| Lemma 2, the local count and height of a closure | [Local](proofs/Lax790473Proofs/Local.lean), [Merge](proofs/Lax790473Proofs/Merge.lean), [Power](proofs/Lax790473Proofs/Power.lean) |
-| Lemma 3, prescribed set and boundary of size at most $15t$ | [Cut](proofs/Lax790473Proofs/Cut.lean), [Balance](proofs/Lax790473Proofs/Balance.lean) |
-| Lemma 4, detached levels and the $1350tD^2$ bound | [Tree](proofs/Lax790473Proofs/Tree.lean), [Pairs](proofs/Lax790473Proofs/Pairs.lean) |
-| Lemma 5, ordered closures and exclusion of seven-edge clean paths | [Stages](proofs/Lax790473Proofs/Stages.lean), [Arms](proofs/Lax790473Proofs/Arms.lean), [Band](proofs/Lax790473Proofs/Band.lean) |
-| Transversals from decompositions and from finite triangulations | [Decomposition](proofs/Lax790473Proofs/Decomposition.lean), [Spherical](proofs/Lax790473Proofs/Spherical.lean), [Dual](proofs/Lax790473Proofs/Dual.lean) |
-| Bands, contraction and lifting | [Strips](proofs/Lax790473Proofs/Strips.lean), [Contract](proofs/Lax790473Proofs/Contract.lean), [Finish](proofs/Lax790473Proofs/Finish.lean) |
+| Theorem 1, planar graph and layered treewidth bounds | [Polynomial](proofs/Lax278242Proofs/Polynomial.lean), [Growth](proofs/Lax278242Proofs/Growth.lean), [Numbers](proofs/Lax278242Proofs/Numbers.lean) |
+| The binary tree obstruction and its planar realization | [Binary](proofs/Lax278242Proofs/Binary.lean), [Embed](proofs/Lax278242Proofs/Embed.lean) |
+| Lemma 2, the local count and height of a closure | [Local](proofs/Lax278242Proofs/Local.lean), [Merge](proofs/Lax278242Proofs/Merge.lean), [Power](proofs/Lax278242Proofs/Power.lean) |
+| Lemma 3, prescribed set and boundary of size at most $15t$ | [Cut](proofs/Lax278242Proofs/Cut.lean), [Balance](proofs/Lax278242Proofs/Balance.lean) |
+| Lemma 4, detached levels and the $1350tD^2$ bound | [Tree](proofs/Lax278242Proofs/Tree.lean), [Pairs](proofs/Lax278242Proofs/Pairs.lean) |
+| Lemma 5, ordered closures and exclusion of seven-edge clean paths | [Stages](proofs/Lax278242Proofs/Stages.lean), [Arms](proofs/Lax278242Proofs/Arms.lean), [Band](proofs/Lax278242Proofs/Band.lean) |
+| Transversals from decompositions and from finite triangulations | [Decomposition](proofs/Lax278242Proofs/Decomposition.lean), [Spherical](proofs/Lax278242Proofs/Spherical.lean), [Dual](proofs/Lax278242Proofs/Dual.lean) |
+| Bands, contraction and lifting | [Strips](proofs/Lax278242Proofs/Strips.lean), [Contract](proofs/Lax278242Proofs/Contract.lean), [Finish](proofs/Lax278242Proofs/Finish.lean) |
 
-[Lemmas.lean](proofs/Lax790473Proofs/Lemmas.lean) presents the four auxiliary lemmas in the notation of the concepts. The main proof uses the underlying constructions directly. With $b=\lceil\log_2(2k\Delta)\rceil$, the internal separator parameter is $t=960kb$. The final estimate uses $T=3072kb$ and follows by the comparison in `compareWidth`.
+[Lemmas.lean](proofs/Lax278242Proofs/Lemmas.lean) presents the four auxiliary lemmas in the notation of the concepts. The main proof uses the underlying constructions directly. With $b=\lceil\log_2(2k\Delta)\rceil$, the internal separator parameter is $t=960kb$. The final estimate uses $T=3072kb$ and follows by the comparison in `compareWidth`.
 
 ## Authorship and license
 
